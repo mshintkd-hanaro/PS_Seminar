@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HANARO POOMSAE SEMINAR · Score</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#c87d00;--gold-lt:rgba(200,125,0,.08);
+  --red:#e8251a;
+  --green:#00b846;--green-lt:#e6f9ee;
+  --bg:#0a0c10;--s1:#111318;--s2:#161a22;
+  --bdr:#1e2330;--bdr2:#262d3e;
+  --t:#f0f2fa;--t2:#6e7890;--t3:#2e3448;
+  --D:'Arial Black',Arial,sans-serif;
+  --M:'Courier New',monospace;
+  --S:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--t);font-family:var(--S);overflow:hidden}
+body{display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0);
+  padding-bottom:env(safe-area-inset-bottom,16px)}
+.pg{flex:1;display:none;flex-direction:column;overflow:hidden}
+.pg.on{display:flex}
+
+/* SETUP */
+#pg-setup{align-items:center;justify-content:center;padding:24px 20px;gap:14px;overflow-y:auto}
+.logo{font-family:var(--D);font-size:40px;letter-spacing:.14em;text-align:center}
+.logo em{color:var(--gold);font-style:normal}
+.card{width:100%;max-width:380px;background:var(--s1);border:1px solid var(--bdr);
+  border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:11px;font-weight:600;font-family:var(--M);
+  letter-spacing:.1em;color:var(--t2);text-transform:uppercase}
+.fld input{padding:13px 14px;border-radius:9px;border:1.5px solid var(--bdr2);
+  background:var(--s2);color:var(--t);font-size:16px;font-family:var(--S);
+  outline:none;width:100%;-webkit-appearance:none;transition:border-color .15s}
+.fld input:focus{border-color:var(--gold)}
+.bigbtn{width:100%;padding:15px;border-radius:9px;border:none;
+  font-size:17px;font-weight:700;font-family:var(--S);cursor:pointer;transition:all .15s}
+.bigbtn.primary{background:var(--gold);color:#fff}
+.bigbtn.primary:active{background:#a06800;transform:scale(.98)}
+.bigbtn.secondary{background:rgba(255,255,255,.07);color:var(--t2);
+  border:1.5px solid var(--bdr2);font-size:14px}
+.hint{font-size:11px;color:var(--t3);text-align:center;line-height:1.7}
+
+/* STANDBY */
+#pg-stand{align-items:center;justify-content:center;gap:18px;padding:24px}
+.stand-icon{font-size:56px}
+.stand-title{font-family:var(--D);font-size:30px;letter-spacing:.12em}
+.stand-sub{font-size:13px;color:var(--t2);text-align:center;line-height:1.7;max-width:280px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot.on{background:var(--green)}.dot.off{background:#ff4444}
+.conn-row{display:flex;align-items:center;gap:7px;font-size:11px;font-family:var(--M);color:var(--t2)}
+.badge{background:var(--s1);border:1px solid var(--bdr);border-radius:12px;
+  padding:14px 24px;text-align:center}
+.badge-lbl{font-size:10px;color:var(--t2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.badge-num{font-size:52px;font-weight:700;color:var(--gold);line-height:1;font-family:var(--D)}
+.badge-sub{font-size:11px;color:var(--t2);margin-top:2px}
+
+/* JUDGE */
+#pg-judge{flex-direction:column}
+.jhdr{background:var(--s1);border-bottom:1px solid var(--bdr);
+  padding:10px 16px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.jname{font-family:var(--D);font-size:13px;letter-spacing:.06em;color:var(--t2)}
+.minfo{text-align:center}
+.mno{font-size:9px;font-family:var(--M);color:var(--t2);letter-spacing:.12em;text-transform:uppercase}
+.mlbl{font-size:15px;font-weight:700;color:var(--t)}
+.live-ind{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--M);color:var(--gold)}
+
+.tot-bar{padding:10px 16px;background:var(--s1);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tot-lbl{font-size:11px;font-family:var(--M);color:var(--t2);letter-spacing:.08em;text-transform:uppercase}
+.tot-val{font-family:var(--D);font-size:36px;letter-spacing:.04em;color:var(--gold);line-height:1}
+
+.ptabs{display:none}
+.ptab{flex:1;padding:11px;text-align:center;font-size:12px;font-family:var(--M);
+  font-weight:600;letter-spacing:.08em;color:var(--t3);
+  border-bottom:2px solid transparent;cursor:pointer;transition:all .15s}
+.ptab.act{color:var(--gold);border-bottom-color:var(--gold);background:var(--s1)}
+.ptab.ok{color:var(--green)}
+
+.scarea{flex:1;overflow-y:auto;padding:12px 14px;
+  display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+
+.crit{background:var(--s1);border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.crit-hdr{display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-bottom:1px solid var(--bdr)}
+.crit-nm{font-size:12px;font-weight:700}
+.crit-rng{font-size:9px;font-family:var(--M);color:var(--t2)}
+.btn-row{display:flex;align-items:stretch;gap:6px;padding:8px 10px}
+.btn-score{display:flex;align-items:center;justify-content:center;
+  font-family:var(--D);font-size:32px;color:var(--gold);min-width:64px;
+  line-height:1;flex-shrink:0;padding:0 4px;transition:all .2s}
+.dbtn{flex:1;padding:22px 4px;border-radius:10px;border:none;
+  font-size:17px;font-weight:800;font-family:var(--M);cursor:pointer;transition:all .12s}
+.dbtn:active{transform:scale(.90)}
+.dbtn.minus{background:#c0392b;color:#fff}
+.dbtn.minus:active{background:#96281b}
+.dbtn.plus{background:#27ae60;color:#fff;font-size:17px}
+.dbtn.plus:active{background:#1e8449}
+.div-v{width:1px;background:var(--bdr2);align-self:stretch;margin:0 2px}
+
+
+.subsec{padding:10px 14px 4px;flex-shrink:0}
+.subbtn{width:100%;padding:17px;border-radius:9px;border:none;
+  font-size:17px;font-weight:700;font-family:var(--S);cursor:pointer;
+  transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.subbtn.ready{background:var(--gold);color:#fff}
+.subbtn.ready:active{background:#a06800;transform:scale(.98)}
+.subbtn.done{background:var(--green-lt);color:var(--green);border:2px solid var(--green)}
+.subbtn.locked{background:var(--s2);color:var(--t3);border:1.5px solid var(--bdr)}
+
+/* THANKS */
+#pg-thanks{align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center}
+.ty-icon{font-size:60px}
+.ty-title{font-family:var(--D);font-size:32px;letter-spacing:.12em;color:var(--gold)}
+.ty-sub{font-size:13px;color:var(--t2);line-height:1.7}
+.ty-card{background:var(--s1);border:1px solid var(--bdr);border-radius:14px;
+  padding:16px 20px;width:100%;max-width:300px}
+.ty-row{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--bdr);font-size:13px}
+.ty-row:last-child{border-bottom:none;padding-top:10px}
+.ty-lbl{color:var(--t2)}.ty-val{font-family:var(--M);font-weight:600}
+.ty-val.hi{font-family:var(--D);font-size:26px;color:var(--gold)}
+.wait-btn{padding:12px 24px;border-radius:9px;border:1px solid var(--bdr);
+  background:var(--s2);color:var(--t2);font-size:14px;font-weight:600;
+  font-family:var(--S);cursor:pointer}
+
+@keyframes flash{0%{opacity:.4;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+.flash{animation:flash .22s ease-out}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0));left:50%;
+  transform:translateX(-50%);background:#111827;color:#fff;padding:11px 22px;
+  border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;
+  pointer-events:none;z-index:9999;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="pg on" id="pg-setup">
+  <div class="logo">HANARO<em>.</em>JUDGE<br><span style="font-size:.4em;letter-spacing:.14em;opacity:.65">SEMINAR</span></div>
+  <div style="text-align:right;width:100%;max-width:380px">
+    <button id="lang-btn" onclick="toggleLang()"
+      style="font-size:11px;font-family:var(--M);padding:3px 10px;border-radius:5px;
+             border:1px solid var(--bdr);background:var(--s1);color:var(--t2);cursor:pointer">
+      한국어
+    </button>
+  </div>
+  <div class="card">
+    <div class="fld">
+      <label>Your Name (optional)</label>
+      <input type="text" id="inp-name" placeholder="e.g. Judge Kim"
+        autocomplete="off" autocorrect="off">
+    </div>
+    <button class="bigbtn primary" onclick="doConnect()">Connect ⚡</button>
+    <button class="bigbtn secondary" onclick="startDemo()">Preview (Demo)</button>
+    <div class="hint">Must be on the same Wi-Fi as the server PC</div>
+  </div>
+</div>
+
+<div class="pg" id="pg-stand">
+  <div class="stand-icon">⏳</div>
+  <div class="stand-title">STANDBY</div>
+  <div class="stand-sub" id="stand-sub">Waiting for next performer…</div>
+  <div id="judge-badge" style="display:none;flex-direction:column;align-items:center;gap:4px;
+    background:var(--s1);border:1px solid var(--bdr);border-radius:12px;padding:14px 24px;text-align:center">
+    <div style="font-size:11px;font-family:var(--M);color:var(--t2);letter-spacing:.1em;text-transform:uppercase">
+      You are Judge
+    </div>
+    <div id="judge-number" style="font-family:var(--D);font-size:52px;letter-spacing:.06em;color:var(--gold);line-height:1">#–</div>
+    <div id="judge-total" style="font-size:12px;color:var(--t2);font-family:var(--M)">of – judges</div>
+  </div>
+  <div class="conn-row">
+    <div class="dot on" id="sdot"></div>
+    <span id="slbl">Connected</span>
+  </div>
+</div>
+
+<div class="pg" id="pg-judge">
+  <div class="jhdr">
+    <div class="jname" id="jname">–</div>
+    <div class="minfo">
+      <div class="mno">PERFORMER</div>
+      <div class="mlbl" id="mlbl">–</div>
+      <div id="perf-sub" style="font-size:11px;color:var(--gold);font-family:var(--M);letter-spacing:.06em;margin-top:2px"></div>
+    </div>
+    <div class="live-ind">
+      <div class="dot on" id="ldot"></div>
+      <span>LIVE</span>
+    </div>
+  </div>
+  <div class="ptabs" id="ptabs"></div>
+  <div class="tot-bar">
+    <span class="tot-lbl">Total Score</span>
+    <span class="tot-val" id="tot-val">10.0</span>
+  </div>
+  <div class="scarea" id="scarea"></div>
+  <div class="subsec">
+    <div id="auto-send-status" style="text-align:center;padding:10px 0;
+      font-size:12px;font-family:var(--mono);color:var(--t3)">
+      ⏳ Scoring open — scores sent automatically
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-thanks">
+  <div class="ty-icon">✓</div>
+  <div class="ty-title" id="ty-title">Scoring Closed</div>
+  <div class="ty-sub" id="ty-sub">Your score for this round</div>
+  <div class="ty-card" id="ty-card"></div>
+</div>
+
+<div class="toast" id="toast-el"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  HANARO POOMSAE SEMINAR · judge.html · JS
+// ══════════════════════════════════════════
+
+// ── 채점 기준 ──
+const DEFAULT_CRIT = [
+  {id:'acc', name:'Accuracy',             nameKo:'정확도',         max:4.0, min:0.0, ded:[0.3,0.1], add:[0.1,0.3]},
+  {id:'pwr', name:'Speed & Power',        nameKo:'속도 및 힘',     max:2.0, min:0.0, ded:[0.1],     add:[0.1]},
+  {id:'rhy', name:'Rhythm & Balance',     nameKo:'리듬 및 균형',   max:2.0, min:0.0, ded:[0.1],     add:[0.1]},
+  {id:'exp', name:'Expression of Energy', nameKo:'에너지의 표현',  max:2.0, min:0.0, ded:[0.1],     add:[0.1]},
+];
+let CRIT = JSON.parse(JSON.stringify(DEFAULT_CRIT));
+
+// ── 언어 토글 ──
+let LANG = localStorage.getItem('hj_lang') || 'en';
+function t(en, ko){ return LANG === 'ko' ? ko : en; }
+function toggleLang(){
+  LANG = LANG === 'en' ? 'ko' : 'en';
+  localStorage.setItem('hj_lang', LANG);
+  const btn = document.getElementById('lang-btn');
+  if(btn) btn.textContent = LANG === 'en' ? '한국어' : 'EN';
+  renderScoring();
+}
+
+function buildCrit(server){
+  if(!server||!server.length) return;
+  CRIT = server.map(c=>{
+    const def = DEFAULT_CRIT.find(d=>d.id===c.id) || {};
+    return {
+      id:     c.id||'x',
+      name:   c.name||'Score',
+      nameKo: def.nameKo||c.name,
+      max:    +c.max||2, min: +c.min||0,
+      ded:    def.ded || (c.id==='acc' ? [0.3,0.1] : [0.1]),
+      add:    def.add || (c.id==='acc' ? [0.1,0.3] : [0.1]),
+    };
+  });
+}
+
+// ── 상태 ──
+const serverIP = window.location.hostname || '127.0.0.1';
+let myId   = '';
+let myName = 'Guest';
+let scores = {};        // {crit_id: value}
+let perfName = '';
+let poomsaeIdx = 0;     // 현재 채점 중인 품새 번호
+let sendTimer  = null;
+let evtSource  = null;
+let pingTimer  = null;
+let judgeNum   = 0;
+
+// ── ID ──
+function getMyId(){
+  let id = localStorage.getItem('hj_jid');
+  if(!id){
+    id = 'j-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7);
+    localStorage.setItem('hj_jid', id);
+  }
+  return id;
+}
+myId = getMyId();
+
+// 저장된 이름 복원
+const _sn = localStorage.getItem('hj_j_name');
+if(_sn) { const el = document.getElementById('inp-name'); if(el) el.value = _sn; }
+
+// 교관 QR: ?role=instructor 자동 접속
+const _urlRole = new URLSearchParams(window.location.search).get('role')||'';
+if(_urlRole === 'instructor'){
+  window.addEventListener('load', ()=>{ doConnect(); });
+}
+
+// ── API ──
+async function api(type, payload={}){
+  try{
+    const r = await fetch(`http://${serverIP}/api/cmd`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({type, ...payload})
+    });
+    if(!r.ok) return {ok:false, error:`HTTP ${r.status}`};
+    return await r.json();
+  }catch(e){
+    return {ok:false, error:e.message||'Network error'};
+  }
+}
+
+// ── 화면 전환 ──
+function show(id){
+  ['pg-setup','pg-stand','pg-judge','pg-thanks'].forEach(p=>{
+    document.getElementById(p).classList[p===id?'add':'remove']('on');
+  });
+}
+
+// ── Toast ──
+function toast(msg, dur=2200){
+  const el = document.getElementById('toast-el');
+  if(!el) return;
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), dur);
+}
+
+// ── 점수 초기화 ──
+function resetScores(){
+  scores = {};
+  CRIT.forEach(c=>{ scores[c.id] = c.max; });
+}
+
+// ── 총점 ──
+function getTotal(){
+  return Math.round(CRIT.reduce((a,c)=>a+(scores[c.id]??c.max),0)*10)/10;
+}
+
+// ── UI 렌더 ──
+function renderScoring(){
+  const jname = document.getElementById('jname');
+  const mlbl  = document.getElementById('mlbl');
+  const totEl = document.getElementById('tot-val');
+  if(jname) jname.textContent = myName!=='Guest'?myName:'⚖';
+  if(mlbl)  mlbl.textContent  = perfName||'–';
+  if(totEl) totEl.textContent = getTotal().toFixed(1);
+
+  const area = document.getElementById('scarea');
+  if(!area) return;
+  area.innerHTML = CRIT.map(c=>{
+    const val = scores[c.id]??c.max;
+    const dbtns = c.ded.map(d=>
+      `<button class="dbtn minus" onclick="adj('${c.id}',${-d})">−${d}</button>`
+    ).join('');
+    const abtns = c.add.map(a=>
+      `<button class="dbtn plus" onclick="adj('${c.id}',${+a})">+${a}</button>`
+    ).join('');
+    const critName = t(c.name, c.nameKo||c.name);
+    return `<div class="crit">
+      <div class="crit-hdr">
+        <div><div class="crit-nm">${critName}</div>
+          <div class="crit-rng">Max ${c.max.toFixed(1)} · Min ${c.min.toFixed(1)}</div></div>
+      </div>
+      <div class="btn-row">
+        <div class="btn-score" id="cv-${c.id}">${val.toFixed(1)}</div>
+        <div style="display:flex;gap:6px;flex:1">${dbtns}</div>
+        <div class="div-v"></div>
+        <div style="display:flex;gap:6px;flex:.7">${abtns}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+// ── 점수 조정 ──
+function adj(id, delta){
+  const c = CRIT.find(x=>x.id===id);
+  if(!c) return;
+  const cur = scores[id]??c.max;
+  scores[id] = Math.round(Math.min(c.max, Math.max(c.min, cur+delta))*10)/10;
+
+  // UI 업데이트 (재렌더 없이 직접)
+  const el = document.getElementById('cv-'+id);
+  if(el){
+    el.textContent = scores[id].toFixed(1);
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+  const tot = document.getElementById('tot-val');
+  if(tot) tot.textContent = getTotal().toFixed(1);
+
+  scheduleSend();
+}
+
+// ── 자동 전송 ──
+function scheduleSend(){
+  clearTimeout(sendTimer);
+  const st = document.getElementById('auto-send-status');
+  if(st) st.textContent = '⏳ Sending…';
+  sendTimer = setTimeout(sendNow, 800);
+}
+
+function cancelSend(){
+  clearTimeout(sendTimer);
+  sendTimer = null;
+}
+
+async function sendNow(){
+  clearTimeout(sendTimer);
+  sendTimer = null;
+  if(!perfName) return;
+  const total = getTotal();
+  if(total <= 0) return;
+  const bd = {};
+  CRIT.forEach(c=>{ bd[c.id] = scores[c.id]??c.max; });
+  const r = await api('submit_score',{
+    judgeId:  myId,
+    judgeName:myName,
+    performer:perfName,
+    score:    total,
+    breakdown:bd
+  });
+  const st = document.getElementById('auto-send-status');
+  if(r.ok){
+    if(st) st.textContent = `✓ Sent ${total.toFixed(1)} · ${r.count||1} judge(s)`;
+  } else {
+    if(st) st.textContent = `✗ ${r.error||'Send failed'}`;
+    // 재시도
+    sendTimer = setTimeout(sendNow, 2000);
+  }
+}
+
+// ── SSE ──
+function startSSE(){
+  if(evtSource){ evtSource.close(); evtSource=null; }
+  evtSource = new EventSource(`http://${serverIP}/api/events`);
+  evtSource.onmessage = e=>{
+    try{ handleState(JSON.parse(e.data)); }catch(ex){ console.error(ex); }
+  };
+  evtSource.onerror = ()=>{ setTimeout(startSSE, 3000); };
+}
+
+// ── Ping ──
+function startPing(){
+  clearInterval(pingTimer);
+  pingTimer = setInterval(()=>{
+    if(myId) api('judge_ping',{judgeId:myId});
+  }, 20000);
+}
+
+// ── State 처리 ──
+function handleState(msg){
+  if(msg.type !== 'full_state') return;
+  if(msg.criteria&&msg.criteria.length) buildCrit(msg.criteria);
+  const sc = msg.scoring||{};
+
+  if(sc.open && sc.performer){
+    const newPerf  = sc.performer;
+    const newPidx  = sc.poomsae_idx||1;
+    const ppr      = sc.poomsaePerRound||1;
+
+    if(newPerf !== perfName || newPidx !== poomsaeIdx){
+      // 새 선수 또는 새 품새 → 완전 초기화
+      cancelSend();
+      perfName   = newPerf;
+      poomsaeIdx = newPidx;
+      resetScores();
+
+      // 품새 번호 표시
+      const sub = document.getElementById('perf-sub');
+      if(sub) sub.textContent = ppr>1 ? `Poomsae ${newPidx} / ${ppr}` : '';
+
+      show('pg-judge');
+      renderScoring();
+    } else {
+      show('pg-judge');
+    }
+
+  } else if(!sc.open){
+    const result   = sc.result;
+    const isPartial= result && result.partial;
+
+    if(isPartial){
+      // 중간 품새 완료 → 대기
+      cancelSend();
+      show('pg-stand');
+      document.getElementById('stand-sub').textContent = `Poomsae ${result.poomsae_idx}/${result.poomsaePerRound} done — wait for next`;
+    } else {
+      // 최종 완료 → 내 점수 표시
+      if(perfName){
+        sendNow();  // 마지막 점수 전송
+        if(result && result.scores){
+          const mine = result.scores.find(s=>s.judgeId===myId);
+          if(mine){ showMyScore(mine, result.performer); perfName=''; poomsaeIdx=0; return; }
+        }
+      }
+      perfName=''; poomsaeIdx=0;
+      show('pg-stand');
+    }
+  }
+}
+
+// ── 내 점수 확인 화면 ──
+function showMyScore(mine, performer){
+  let rows = `<div class="ty-row" style="margin-bottom:6px">
+    <span class="ty-lbl" style="color:var(--t3);font-size:11px">Performer</span>
+    <span class="ty-val" style="font-size:13px">${performer||''}</span></div>`;
+  CRIT.forEach(c=>{
+    const v = mine.breakdown?.[c.id];
+    if(v!=null) rows+=`<div class="ty-row">
+      <span class="ty-lbl">${c.name}</span>
+      <span class="ty-val">${v.toFixed(1)}</span></div>`;
+  });
+  rows+=`<div class="ty-row" style="margin-top:8px;border-top:1px solid var(--bdr);padding-top:8px">
+    <span class="ty-lbl" style="font-weight:700">Your Total</span>
+    <span class="ty-val hi">${mine.score.toFixed(1)}</span></div>`;
+  document.getElementById('ty-card').innerHTML = rows;
+  document.getElementById('ty-title').textContent = '✓ Scoring Closed';
+  document.getElementById('ty-sub').textContent   = `Your score · ${performer||''}`;
+  show('pg-thanks');
+}
+
+// ── Connect ──
+async function doConnect(){
+  const nameEl = document.getElementById('inp-name');
+  const hint   = document.querySelector('.hint');
+  const btn    = document.querySelector('.bigbtn.primary');
+
+  myName = (_urlRole==='instructor') ? 'Instructor' : (nameEl?.value.trim()||'Guest');
+  if(!_urlRole) localStorage.setItem('hj_j_name', myName);
+
+  if(btn){ btn.textContent='Connecting…'; btn.disabled=true; }
+  if(hint){ hint.textContent='Connecting to '+serverIP+'…'; hint.style.color='#888'; }
+
+  const r = await api('judge_join',{judgeId:myId, name:myName, role:_urlRole});
+
+  if(btn){ btn.textContent='Connect ⚡'; btn.disabled=false; }
+
+  if(!r.ok){
+    const msg = r.error==='WRONG_PIN' ? '✗ Wrong PIN'
+              : r.error==='KICKED'    ? '✗ Access revoked'
+              : '✗ '+(r.error||'Connection failed');
+    if(hint){ hint.textContent=msg; hint.style.color='#c41a0e'; hint.style.fontWeight='600'; }
+    toast(msg, 4000);
+    return;
+  }
+
+  if(r.name) myName = r.name;  // 서버 이름 (교관)
+  judgeNum = r.judgeNumber||0;
+
+  if(hint){ hint.textContent='✓ Connected'; hint.style.color='#146b30'; }
+
+  const badge = document.getElementById('judge-badge');
+  const num   = document.getElementById('judge-number');
+  const tot   = document.getElementById('judge-total');
+  if(badge) badge.style.display='flex';
+  if(num)   num.textContent  = '#'+judgeNum;
+  if(tot)   tot.textContent  = `of ${r.totalJudges} judges`;
+
+  const role = r.is_instructor ? '⭐ Instructor' : `Judge #${judgeNum}`;
+  toast(`${role} — ${myName} 👋`, 3000);
+
+  document.getElementById('stand-sub').textContent =
+    (r.is_instructor?'⭐ ':'') + (myName!=='Guest'?myName+' · ':'') + 'Ready';
+  show('pg-stand');
+  startSSE();
+  startPing();
+}
+
+// ── Demo ──
+function startDemo(){
+  const nameEl = document.getElementById('inp-name');
+  myName = nameEl?.value.trim()||'Demo';
+  perfName = 'Demo Performer';
+  poomsaeIdx = 1;
+  resetScores();
+  show('pg-judge');
+  renderScoring();
+}
+
+</script>
+</body>
+</html>

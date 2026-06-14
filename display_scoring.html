@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HANARO POOMSAE SEMINAR · Display</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#f5c842;--gold-dk:#c87d00;--gold-lt:rgba(245,200,66,.12);
+  --green:#00c853;--red:#e8251a;--blue:#1e6fff;
+  --bg:#06080d;--s1:#0c0f17;--s2:#10141e;
+  --bdr:rgba(255,255,255,.07);--bdr2:rgba(255,255,255,.12);
+  --t:#eef0f8;--t2:rgba(180,188,220,.55);--t3:rgba(255,255,255,.12);
+  --D:'Arial Black','Impact',Arial,sans-serif;
+  --M:'Courier New',monospace;
+  --S:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--t);font-family:var(--S);overflow:hidden}
+body{display:flex;flex-direction:column;position:relative}
+
+/* ── CELEBRATION CANVAS ── */
+#cel-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+
+/* ── HEADER ── */
+.hdr{background:var(--s1);border-bottom:1px solid var(--bdr);
+  padding:0 28px;height:52px;flex-shrink:0;
+  display:flex;align-items:center}
+.logo{font-family:var(--D);font-size:20px;letter-spacing:.14em}
+.logo em{color:var(--gold);font-style:normal}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+  animation:pulse 1.5s infinite;flex-shrink:0;margin-left:auto}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── MAIN LAYOUT ── */
+.layout{flex:1;display:grid;grid-template-columns:1fr 420px;overflow:hidden;position:relative}
+
+/* ── CENTER PANEL ── */
+.center{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.center-inner{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:32px 48px;gap:20px;text-align:center}
+
+/* Event banner inside center */
+.event-banner{width:100%;border-bottom:1px solid var(--bdr);padding:18px 24px 20px;
+  text-align:center;flex-shrink:0}
+.ev-name1{font-size:clamp(28px,4vw,56px);font-weight:900;color:var(--gold);
+  letter-spacing:.08em;text-transform:uppercase;line-height:1.1}
+.ev-name2{font-size:clamp(16px,2.2vw,30px);font-weight:700;
+  color:rgba(245,200,66,.65);text-transform:uppercase;margin-top:4px;letter-spacing:.06em}
+.ev-date{font-size:clamp(11px,1.2vw,15px);color:var(--t2);font-family:var(--M);margin-top:8px;letter-spacing:.06em}
+.ev-div{font-size:clamp(10px,.9vw,12px);color:var(--t3);font-family:var(--M);margin-top:1px}
+.ev-meta{display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr)}
+.ev-meta-item{font-size:12px;font-family:var(--M);color:var(--t2);letter-spacing:.06em}
+
+/* Performer */
+.perf-lbl{font-size:10px;font-family:var(--M);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--t2)}
+.perf-name{font-family:var(--D);font-size:clamp(40px,6vw,80px);
+  letter-spacing:.06em;color:var(--t);line-height:1}
+.perf-sub{font-size:13px;color:var(--t2);font-family:var(--M);margin-top:6px}
+
+/* Blind collecting */
+.collecting{display:flex;align-items:center;gap:10px;font-size:14px;
+  color:var(--green);font-family:var(--M);
+  padding:12px 24px;border-radius:20px;
+  border:1px solid rgba(0,200,83,.2);background:rgba(0,200,83,.06)}
+
+/* Score reveal */
+.score-big-wrap{display:flex;align-items:baseline;gap:10px}
+.score-big{font-family:var(--D);font-size:clamp(72px,10vw,120px);
+  color:var(--gold);line-height:1;
+  text-shadow:0 0 40px rgba(245,200,66,.4)}
+.score-unit{font-size:22px;color:var(--t2);font-family:var(--M)}
+
+/* Criteria bars */
+.crit-bars{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+.crit-row{display:flex;align-items:center;gap:12px}
+.crit-lbl{font-size:12px;color:var(--t2);min-width:150px;text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crit-track{flex:1;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.crit-fill{height:100%;background:linear-gradient(90deg,var(--gold-dk),var(--gold));
+  border-radius:4px;transition:width .6s ease}
+.crit-val{font-size:13px;font-family:var(--M);font-weight:700;
+  min-width:34px;text-align:right;color:var(--t)}
+
+/* Status pill */
+.status-pill{font-size:12px;font-family:var(--M);letter-spacing:.08em;
+  display:flex;align-items:center;gap:8px;
+  padding:7px 18px;border-radius:20px;border:1px solid}
+.status-pill.open{color:var(--green);border-color:rgba(0,200,83,.3);background:rgba(0,200,83,.06)}
+.status-pill.closed{color:var(--t2);border-color:var(--bdr);background:var(--s1)}
+
+/* Next up box */
+.next-box{padding:20px 32px;background:rgba(255,255,255,.03);
+  border-radius:12px;border:1px solid var(--bdr);text-align:center}
+.next-lbl{font-size:10px;letter-spacing:.12em;color:var(--t2);
+  font-family:var(--M);margin-bottom:8px;text-transform:uppercase}
+.next-name{font-size:clamp(28px,3.5vw,48px);font-weight:800;color:var(--t)}
+.next-sub{font-size:12px;color:var(--t2);font-family:var(--M);margin-top:4px}
+
+/* Standby */
+.standby{text-align:center;color:var(--t2)}
+.standby h2{font-family:var(--D);font-size:clamp(24px,4vw,42px);
+  letter-spacing:.14em;color:rgba(255,255,255,.08);margin-bottom:8px}
+.standby p{font-size:14px}
+
+/* ── WATERMARK ── */
+#watermark{position:absolute;bottom:40px;left:0;right:0;
+  pointer-events:none;z-index:1;text-align:center;overflow:hidden;display:none}
+.wm-text{font-family:var(--D);font-weight:900;color:rgba(255,255,255,.055);
+  white-space:nowrap;user-select:none;display:block;width:100%;
+  font-size:clamp(32px,8vw,110px);letter-spacing:.2em}
+
+/* ── RIGHT PANEL ── */
+.right-panel{background:var(--s1);border-left:1px solid var(--bdr);
+  display:flex;flex-direction:column;overflow:hidden}
+.rp-lbl{font-size:9px;font-family:var(--M);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--t2);margin-bottom:8px}
+
+/* Lineup list */
+.lineup-section{flex:1;overflow-y:auto;padding:14px 14px}
+.lineup-item{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.lineup-item:last-child{border-bottom:none}
+.li-num{font-size:18px;font-family:var(--M);color:var(--t3);min-width:28px}
+.li-name{flex:1;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-rank{font-size:20px;font-family:var(--M);font-weight:700;min-width:36px;text-align:right}
+.li-score{font-size:22px;font-family:var(--M);font-weight:700;margin-left:6px}
+/* Next division in sidebar */
+.next-div-sidebar{padding:14px;border-top:1px solid var(--bdr)}
+.nds-title{font-size:11px;font-family:var(--M);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.nds-name{font-size:20px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.nds-list{font-size:16px;color:var(--t2);line-height:1.8}
+
+/* ── CEREMONY OVERLAY ── */
+#ceremony-overlay{position:fixed;inset:0;background:var(--bg);z-index:100;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.cer-event{text-align:center;margin-bottom:16px}
+.cer-ev1{font-size:clamp(14px,2vw,26px);font-weight:900;color:var(--gold);
+  letter-spacing:.1em;text-transform:uppercase}
+.cer-ev2{font-size:clamp(11px,1.4vw,18px);font-weight:700;
+  color:rgba(245,200,66,.6);text-transform:uppercase}
+.cer-evdate{font-size:clamp(10px,1vw,13px);color:var(--t2);font-family:var(--M);margin-top:2px}
+.cer-div{font-size:clamp(11px,1.2vw,15px);color:rgba(255,255,255,.3);
+  font-family:var(--M);margin-top:2px}
+.cer-trophy{font-size:clamp(48px,7vw,80px);
+  animation:trophy-bounce .7s ease infinite alternate;margin:8px 0}
+@keyframes trophy-bounce{from{transform:scale(1)}to{transform:scale(1.1)}}
+.cer-label{font-size:clamp(12px,1.4vw,18px);font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.cer-champ{font-family:var(--D);font-size:clamp(48px,8vw,96px);
+  letter-spacing:.06em;color:#fff;line-height:1;
+  animation:champ-glow 1.6s ease-in-out infinite alternate}
+@keyframes champ-glow{
+  from{text-shadow:0 0 20px rgba(245,200,66,.4),0 0 40px rgba(245,200,66,.2)}
+  to  {text-shadow:0 0 50px rgba(245,200,66,.9),0 0 100px rgba(245,200,66,.5)}}
+
+/* Podium */
+.podium-wrap{display:flex;align-items:flex-end;justify-content:center;
+  gap:0;margin-top:16px;width:100%;max-width:680px}
+.podium-slot{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.podium-medal{font-size:clamp(24px,3.5vw,44px)}
+.podium-name{font-size:clamp(12px,1.8vw,22px);font-weight:900;
+  text-align:center;line-height:1.2;padding:0 4px}
+.podium-name.gold  {color:var(--gold)}
+.podium-name.silver{color:#c0c8d8}
+.podium-name.bronze{color:#cd7f32}
+.podium-base{width:100%;border-radius:8px 8px 0 0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(18px,2.5vw,32px);font-weight:900;color:rgba(255,255,255,.45)}
+.podium-base.p1{background:linear-gradient(180deg,#c8a200,#8a6800);
+  height:clamp(70px,11vw,130px)}
+.podium-base.p2{background:linear-gradient(180deg,#7a8ea8,#4a5e78);
+  height:clamp(50px,7.5vw,95px)}
+.podium-base.p3{background:linear-gradient(180deg,#7c5028,#5a3010);
+  height:clamp(36px,5.5vw,72px)}
+</style>
+</head>
+<body>
+
+<canvas id="cel-canvas"></canvas>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">HANARO <em>JUDGE</em> SEMINAR</div>
+  <div class="live-dot" id="live-dot"></div>
+</div>
+
+<!-- MAIN -->
+<div class="layout">
+
+  <!-- CENTER -->
+  <div class="center" id="center-wrap">
+    <div id="event-banner" class="event-banner" style="display:none">
+      <div class="ev-name1" id="ev-name1"></div>
+      <div class="ev-name2" id="ev-name2"></div>
+      <div class="ev-date"  id="ev-date"></div>
+      <div class="ev-meta">
+        <span class="ev-meta-item" id="hdr-div">—</span>
+        <span class="ev-meta-item" style="color:var(--t3)">|</span>
+        <span class="ev-meta-item" id="hdr-judges">⚖ 0 judges</span>
+      </div>
+    </div>
+    <div class="center-inner" id="center-content">
+      <div class="standby"><h2>STANDBY</h2><p>Waiting for division to begin…</p></div>
+    </div>
+    <!-- Watermark -->
+    <div id="watermark"><div class="wm-text" id="wm-text">HANARO™</div></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="lineup-section">
+      <div class="rp-lbl">Lineup</div>
+      <div id="lineup-list"><div style="font-size:11px;color:var(--t2)">No lineup yet</div></div>
+    </div>
+    <div class="next-div-sidebar" id="next-div-sidebar" style="display:none">
+      <div class="nds-title">NEXT DIVISION</div>
+      <div class="nds-name" id="nds-name"></div>
+      <div class="nds-list" id="nds-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CEREMONY OVERLAY -->
+<div id="ceremony-overlay">
+  <div class="cer-event">
+    <div class="cer-ev1"   id="cer-ev1"></div>
+    <div class="cer-ev2"   id="cer-ev2"></div>
+    <div class="cer-evdate" id="cer-evdate"></div>
+    <div class="cer-div"   id="cer-div"></div>
+  </div>
+  <div class="cer-trophy">🏆</div>
+  <div class="cer-label">Champion</div>
+  <div class="cer-champ" id="cer-champ">—</div>
+  <div class="podium-wrap" id="podium-wrap"></div>
+</div>
+
+
+</script>
+<script>
+const serverIP = window.location.hostname || 'localhost';
+let evtSource  = null;
+let state      = {};
+
+// ── SSE ──
+function connect(){
+  if(evtSource) evtSource.close();
+  evtSource = new EventSource('/api/events');
+  evtSource.onmessage = e => { try{ handle(JSON.parse(e.data)); }catch(ex){} };
+  evtSource.onopen    = () => {
+    document.getElementById('live-dot').style.opacity='1';
+  };
+  evtSource.onerror   = () => {
+    document.getElementById('live-dot').style.opacity='.2';
+    setTimeout(connect, 3000);
+  };
+}
+function handle(msg){
+  if(msg.type === 'full_state'){
+    state = msg;
+    const ov = document.getElementById('ceremony-overlay');
+    const showing = ov.style.display !== 'none';
+    if(!msg.ceremony_active && showing){ hideCeremony(); }
+    render();
+  }
+  if(msg.type === 'ceremony')       { showCeremony(msg); }
+  if(msg.type === 'cancel_ceremony'){ hideCeremony(); }
+}
+window.addEventListener('DOMContentLoaded', ()=>{ connect(); });
+
+// ── WATERMARK ──
+function updateWatermark(tier, company){
+  const wm    = document.getElementById('watermark');
+  const wmTxt = document.getElementById('wm-text');
+  // DEV/free/없음 → HANARO™, 유효 라이선스 + 업체명 있으면 업체명
+  const isPaid = tier && tier !== 'free' && tier !== 'dev' && tier !== 'DEV_MODE';
+  const showName = isPaid && company && company !== 'DEV' && company.trim() !== '';
+  wmTxt.textContent = showName ? company : 'HANARO™';
+  wm.style.display = 'block';
+  scaleWatermark();
+}
+function scaleWatermark(){
+  const wmTxt = document.getElementById('wm-text');
+  if(!wmTxt) return;
+  requestAnimationFrame(()=>{
+    const target  = (window.innerWidth - 300) * 0.88;
+    wmTxt.style.fontSize = '';
+    const natural = wmTxt.scrollWidth;
+    if(natural > 0){
+      const ratio = target / natural;
+      const base  = parseInt(window.getComputedStyle(wmTxt).fontSize) || 80;
+      wmTxt.style.fontSize = Math.min(Math.max(base * ratio, 24), 260) + 'px';
+    }
+  });
+}
+window.addEventListener('resize', ()=>{ scaleWatermark(); resizeCelCanvas(); });
+
+// ── RENDER ──
+function render(){
+  const div      = state.division;
+  const scoring  = state.scoring  || {};
+  const results  = state.results  || [];
+  const criteria = state.criteria || [];
+  const judges   = state.judges   || 0;
+  const lineup   = state.lineup   || [];
+
+  // Event banner — always visible when division loaded
+  const e1 = div?.eventName1 || '';
+  const e2 = div?.eventName2 || '';
+  const ed = div?.eventDate  || '';
+  const banner = document.getElementById('event-banner');
+  document.getElementById('ev-name1').textContent    = e1;
+  document.getElementById('ev-name2').textContent    = e2;
+  document.getElementById('ev-date').textContent     = ed;
+  document.getElementById('hdr-div').textContent     = div ? div.name : '—';
+  document.getElementById('hdr-judges').textContent  = '⚖ ' + judges + ' judge' + (judges!==1?'s':'');
+  banner.style.display = div ? 'block' : 'none';
+
+  // Watermark
+  updateWatermark(state.licenseTier, state.licenseCompany);
+
+  // ── Right: Lineup list ──
+  const ll = document.getElementById('lineup-list');
+  if(!lineup.length){
+    ll.innerHTML = '<div style="font-size:11px;color:var(--t2)">No lineup yet</div>';
+  } else {
+    const rMap = {};
+    results.forEach(r => { rMap[r.performer] = r; });
+    ll.innerHTML = lineup.map(p => {
+      const r      = rMap[p.name];
+      const isDone = p.done || p.eliminated;
+      const isNow  = scoring.performer === p.name;
+      const rankColor = r?.rank===1?'var(--gold)':r?.rank===2?'#b0b8c8':r?.rank===3?'#cd7f32':'var(--t2)';
+
+      return `<div class="lineup-item" style="opacity:${isDone?'0.5':'1'}">
+        <span class="li-num">${p.order}</span>
+        <span class="li-name" style="
+          font-weight:${isNow?'700':'400'};
+          color:${isNow?'#fff':isDone?'var(--t2)':'var(--t)'};
+          text-decoration:${isDone?'line-through':'none'}">${p.name}</span>
+        ${isNow
+          ? `<span style="font-size:16px;color:var(--green);font-family:var(--M);font-weight:700">▶NOW</span>`
+          : isDone && r
+            ? `<span class="li-rank" style="color:${rankColor}">#${r.rank}</span>
+               <span class="li-score" style="color:${rankColor}">${r.average.toFixed(1)}</span>`
+            : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // ── Next division sidebar ──
+  const ndPanel = document.getElementById('next-div-sidebar');
+  const nd = state.next_division;
+  if(nd?.name){
+    ndPanel.style.display = 'block';
+    document.getElementById('nds-name').textContent = nd.name;
+    document.getElementById('nds-list').innerHTML = (nd.performers||[])
+      .map((name,i) => `<div>${i+1}. ${name}</div>`).join('');
+  } else {
+    ndPanel.style.display = 'none';
+  }
+
+  // ── Center content ──
+  const cc = document.getElementById('center-content');
+  if(!div){
+    cc.innerHTML = '<div class="standby"><h2>STANDBY</h2><p>Waiting for division to begin…</p></div>';
+    return;
+  }
+
+  let html = '';
+
+  // Current performer
+  if(scoring.performer){
+    const dp = scoring.designated_poomsae || [];
+    const dpHtml = dp.length
+      ? `<div style="font-size:13px;color:var(--gold);letter-spacing:.04em;font-family:var(--M)">
+           ${dp.map((p,i)=>`${i+1}. ${p}`).join(' · ')}
+         </div>` : '';
+    html += `<div class="perf-lbl">${div.name}</div>
+      <div class="perf-name">${scoring.performer}</div>
+      <div class="perf-sub">${div.poomsae||div.poomsaeRounds||1} poomsae</div>
+      ${dpHtml}`;
+  }
+
+  // Blind — collecting
+  if(scoring.open){
+    const cnt = scoring.score_count || scoring.count || 0;
+    html += `<div class="collecting">
+      <div class="live-dot"></div>
+      Collecting scores… ${cnt} / ${judges} submitted
+    </div>`;
+  }
+
+  // After finalize — reveal score
+  if(!scoring.open && scoring.result){
+    const r = scoring.result;
+    const maxTotal = criteria.reduce((a,c)=>a+c.max, 0) || 10;
+    html += `<div class="score-big-wrap">
+      <div class="score-big">${r.average.toFixed(1)}</div>
+      <div class="score-unit">/ ${maxTotal.toFixed(1)}</div>
+    </div>`;
+    if(r.breakdown && criteria.length){
+      html += `<div class="crit-bars">`;
+      criteria.forEach(c=>{
+        const v   = r.breakdown[c.id] || 0;
+        const pct = c.max > 0 ? Math.round(v / c.max * 100) : 0;
+        html += `<div class="crit-row">
+          <span class="crit-lbl">${c.name}</span>
+          <div class="crit-track"><div class="crit-fill" style="width:${pct}%"></div></div>
+          <span class="crit-val">${v.toFixed(1)}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+  }
+
+  // Standby — next up
+  if(!scoring.open && !scoring.performer){
+    const next = lineup.find(p => !p.done && !p.eliminated);
+    if(next){
+      html += `<div class="next-box">
+        <div class="next-lbl">Next Up</div>
+        <div class="next-name">${next.name}</div>
+        <div class="next-sub">${div.name}</div>
+      </div>`;
+    } else {
+      html += `<div class="standby"><h2>COMPLETE</h2><p>All performers scored</p></div>`;
+    }
+    const nd = state.next_division;
+    if(nd?.name){
+      html += `<div style="margin-top:12px;padding:12px 20px;background:rgba(255,255,255,.02);
+        border-radius:8px;border:1px solid var(--bdr);text-align:center">
+        <div style="font-size:9px;letter-spacing:.12em;color:var(--t3);font-family:var(--M);margin-bottom:4px">NEXT DIVISION</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t2)">${nd.name}</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px">${(nd.performers||[]).length} performers</div>
+      </div>`;
+    }
+  }
+
+  // Status pill
+  html += `<div class="status-pill ${scoring.open?'open':'closed'}">
+    <div class="live-dot" style="${scoring.open?'':'background:var(--t2);animation:none'}"></div>
+    ${scoring.open ? 'SCORING OPEN' : 'SCORING CLOSED'}
+  </div>`;
+
+  cc.innerHTML = html;
+}
+
+// ═══════════════════════════════════════
+//  CEREMONY
+// ═══════════════════════════════════════
+function showCeremony(msg){
+  const top3    = msg.top3  || [];
+  const divName = msg.division || '';
+  const ev1     = state.division?.eventName1 || msg.company || '';
+  const ev2     = state.division?.eventName2 || '';
+  const evdate  = state.division?.eventDate  || '';
+
+  // Fill overlay info
+  document.getElementById('cer-ev1').textContent    = ev1;
+  document.getElementById('cer-ev2').textContent    = ev2;
+  document.getElementById('cer-evdate').textContent = evdate;
+  document.getElementById('cer-div').textContent    = divName;
+  document.getElementById('cer-champ').textContent  = top3[0]?.performer || '—';
+
+  // Build podium — 1st and 2nd exact, ALL others → 3rd
+  const p1 = top3.find(r => r.rank === 1)?.performer || top3[0]?.performer || '';
+  const p2 = top3.find(r => r.rank === 2)?.performer || top3[1]?.performer || '';
+  // 3rd = everyone who is NOT explicitly 1st or 2nd (rank 3, 4, 5… or unranked)
+  const thirds = top3
+    .filter(r => r.rank !== 1 && r.rank !== 2)
+    .sort((a, b) => (a.rank || 99) - (b.rank || 99))
+    .map(r => r.performer);
+
+  const thirdDisplay = thirds.length
+    ? thirds.join('<br>')
+    : '';
+
+  // Display order: 2nd (left) | 1st (center) | 3rd (right)
+  const slots = [
+    { name: p2,            medal: '🥈', cls: 'silver', base: 'p2', rank: '2',  multi: false },
+    { name: p1,            medal: '🥇', cls: 'gold',   base: 'p1', rank: '1',  multi: false },
+    { name: thirdDisplay,  medal: '🥉', cls: 'bronze', base: 'p3', rank: '3',  multi: thirds.length > 1 },
+  ];
+
+  const podiumHtml = slots.map(s => {
+    if(!s.name) return `<div class="podium-slot"></div>`;
+    return `<div class="podium-slot">
+      <div class="podium-medal">${s.medal}</div>
+      <div class="podium-name ${s.cls}">${s.name}</div>
+      <div class="podium-base ${s.base}">${s.rank}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('podium-wrap').innerHTML = podiumHtml;
+
+  // Show overlay
+  const ov = document.getElementById('ceremony-overlay');
+  ov.style.display = 'flex';
+
+  // Start celebration
+  startCelebration();
+}
+
+function hideCeremony(){
+  document.getElementById('ceremony-overlay').style.display = 'none';
+  stopCelebration();
+}
+
+// ═══════════════════════════════════════
+//  CELEBRATION — Fireworks + Confetti
+// ═══════════════════════════════════════
+const celCanvas = document.getElementById('cel-canvas');
+const celCtx    = celCanvas.getContext('2d');
+let   celAnim   = null;
+let   celActive = false;
+let   particles = [];
+let   fireworkTimer = null;
+let   confettiTimer = null;
+
+function resizeCelCanvas(){
+  celCanvas.width  = window.innerWidth;
+  celCanvas.height = window.innerHeight;
+}
+resizeCelCanvas();
+
+const COLORS = ['#ff4444','#ff8800','#ffdd00','#44ff88','#44ddff',
+                '#aa44ff','#ff44cc','#ffffff','#f5c842','#ff6600','#00ffcc'];
+
+class FWParticle{
+  constructor(x,y){
+    this.x=x; this.y=y;
+    this.color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    const a=Math.random()*Math.PI*2, s=3+Math.random()*12;
+    this.vx=Math.cos(a)*s; this.vy=Math.sin(a)*s;
+    this.alpha=1; this.size=1.5+Math.random()*3.5;
+    this.gravity=0.22; this.decay=0.012+Math.random()*.01;
+    this.trail=[]; this.maxTrail=6;
+    this.bounceable=Math.random()<.3; this.bounced=false;
+  }
+  update(){
+    this.trail.push({x:this.x,y:this.y,a:this.alpha});
+    if(this.trail.length>this.maxTrail) this.trail.shift();
+    this.vx*=.98; this.vy+=this.gravity;
+    this.x+=this.vx; this.y+=this.vy;
+    this.alpha-=this.decay;
+    if(this.bounceable&&!this.bounced&&this.y>celCanvas.height-20&&this.vy>0){
+      this.vy=-(this.vy*.4+Math.random()*3);
+      this.vx+=(Math.random()-.5)*4;
+      this.decay*=2.5; this.size*=.6; this.bounced=true;
+    }
+  }
+  draw(ctx){
+    this.trail.forEach((t,i)=>{
+      const ta=t.a*(i/this.trail.length)*.4;
+      ctx.save(); ctx.globalAlpha=Math.max(0,ta);
+      ctx.fillStyle=this.color; ctx.beginPath();
+      ctx.arc(t.x,t.y,this.size*.5,0,Math.PI*2); ctx.fill(); ctx.restore();
+    });
+    ctx.save(); ctx.globalAlpha=Math.max(0,this.alpha);
+    ctx.fillStyle=this.color; ctx.shadowBlur=10; ctx.shadowColor=this.color;
+    ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill(); ctx.restore();
+  }
+  get dead(){ return this.alpha<=0; }
+}
+
+class Confetti{
+  constructor(){
+    this.x=Math.random()*window.innerWidth; this.y=-20;
+    this.w=8+Math.random()*12; this.h=4+Math.random()*6;
+    this.color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    this.vx=(Math.random()-.5)*3; this.vy=2+Math.random()*4;
+    this.rot=Math.random()*360; this.rotV=(Math.random()-.5)*10;
+    this.alpha=.9; this.decay=.002;
+  }
+  update(){
+    this.x+=this.vx+Math.sin(this.y*.02)*.8;
+    this.y+=this.vy; this.rot+=this.rotV;
+    if(this.y>celCanvas.height+20) this.alpha=0;
+  }
+  draw(ctx){
+    ctx.save(); ctx.globalAlpha=Math.max(0,this.alpha);
+    ctx.fillStyle=this.color;
+    ctx.translate(this.x,this.y); ctx.rotate(this.rot*Math.PI/180);
+    ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h); ctx.restore();
+  }
+  get dead(){ return this.alpha<=0||this.y>celCanvas.height+30; }
+}
+
+function launchFirework(){
+  const cx=window.innerWidth*(0.1+Math.random()*.8);
+  const cy=window.innerHeight*(0.05+Math.random()*.45);
+  const count=120+Math.floor(Math.random()*80);
+  const base=COLORS[Math.floor(Math.random()*COLORS.length)];
+  const flash={x:cx,y:cy,r:0,alpha:.8,color:base,
+    update(){this.r+=12;this.alpha-=.08;},
+    draw(ctx){ctx.save();ctx.globalAlpha=Math.max(0,this.alpha);
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,this.r);
+      g.addColorStop(0,this.color);g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,this.r,0,Math.PI*2);ctx.fill();ctx.restore();},
+    get dead(){return this.alpha<=0;}};
+  particles.push(flash);
+  for(let i=0;i<count;i++){
+    const p=new FWParticle(cx,cy);
+    if(Math.random()<.4) p.color=base;
+    particles.push(p);
+  }
+}
+
+function celLoop(){
+  celCtx.clearRect(0,0,celCanvas.width,celCanvas.height);
+  particles=particles.filter(p=>!p.dead);
+  particles.forEach(p=>{p.update();p.draw(celCtx);});
+  celAnim=requestAnimationFrame(celLoop);
+}
+
+function startCelebration(){
+  if(celActive) return;
+  celActive=true;
+  celCanvas.style.display='block';
+  particles=[]; resizeCelCanvas(); celLoop();
+  [0,300,600,900,1400,1800,2200,2700,3200].forEach(t=>setTimeout(launchFirework,t));
+  fireworkTimer=setInterval(()=>{
+    launchFirework();
+    if(Math.random()<.4) setTimeout(launchFirework,400);
+  },1200);
+  confettiTimer=setInterval(()=>{
+    for(let i=0;i<15;i++) particles.push(new Confetti());
+  },150);
+}
+
+function stopCelebration(){
+  celActive=false;
+  clearInterval(fireworkTimer); clearInterval(confettiTimer);
+  cancelAnimationFrame(celAnim);
+  celCanvas.style.display='none';
+  particles=[];
+}
+</script>
+</body>
+</html>

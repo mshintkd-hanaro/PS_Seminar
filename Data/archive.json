@@ -1,0 +1,362 @@
+[
+  {
+    "name": "Best Warrior",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:07:27",
+    "results": [
+      {
+        "performer": "Tiger",
+        "average": 9.3,
+        "score_label": "average",
+        "breakdown": {
+          "acc": 3.7,
+          "pwr": 1.8,
+          "rhy": 1.9,
+          "exp": 1.9
+        },
+        "judges": 1,
+        "scores": [
+          {
+            "name": "shin",
+            "score": 9.3,
+            "excluded": false,
+            "deductions": 0
+          }
+        ],
+        "ded_count": 0,
+        "exp_sum": 1.9,
+        "average_raw": 9.3,
+        "mode": "competition",
+        "rematch": false,
+        "rank": 1
+      },
+      {
+        "performer": "Bear",
+        "average": 8.6,
+        "score_label": "average",
+        "breakdown": {
+          "acc": 3.3,
+          "pwr": 1.7,
+          "rhy": 1.8,
+          "exp": 1.8
+        },
+        "judges": 1,
+        "scores": [
+          {
+            "name": "shin",
+            "score": 8.6,
+            "excluded": false,
+            "deductions": 0
+          }
+        ],
+        "ded_count": 0,
+        "exp_sum": 1.8,
+        "average_raw": 8.6,
+        "mode": "competition",
+        "rematch": false,
+        "rank": 2
+      },
+      {
+        "performer": "Eagle",
+        "average": 0,
+        "score_label": "average",
+        "breakdown": {},
+        "judges": 0,
+        "scores": [],
+        "ded_count": 0,
+        "exp_sum": 0.0,
+        "average_raw": 0.0,
+        "mode": "competition",
+        "rematch": true,
+        "rank": 3
+      },
+      {
+        "performer": "Dragon",
+        "average": 0,
+        "score_label": "average",
+        "breakdown": {},
+        "judges": 0,
+        "scores": [],
+        "ded_count": 0,
+        "exp_sum": 0.0,
+        "average_raw": 0.0,
+        "mode": "competition",
+        "rematch": true,
+        "rank": 4
+      }
+    ],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "Best Warrior",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:08:32",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "Best Warrior",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:08:59",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "Best Warrior",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:11:39",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "new world",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:13:25",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "new world",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:28:48",
+    "results": [
+      {
+        "performer": "Tiger",
+        "average": 0,
+        "score_label": "average",
+        "breakdown": {},
+        "judges": 0,
+        "scores": [],
+        "ded_count": 0,
+        "exp_sum": 0.0,
+        "average_raw": 0.0,
+        "mode": "competition",
+        "rematch": false,
+        "rank": 1
+      }
+    ],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "fight",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:29:09",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  },
+  {
+    "name": "fight",
+    "mode": "competition",
+    "status": "closed",
+    "closed_at": "2026-06-03T00:42:05",
+    "results": [],
+    "criteria": [
+      {
+        "id": "acc",
+        "name": "Accuracy",
+        "max": 4,
+        "min": 1
+      },
+      {
+        "id": "pwr",
+        "name": "Speed & Power",
+        "max": 2,
+        "min": 1
+      },
+      {
+        "id": "rhy",
+        "name": "Rhythm & Balance",
+        "max": 2,
+        "min": 1.5
+      },
+      {
+        "id": "exp",
+        "name": "Expression of Energy",
+        "max": 2,
+        "min": 1.3
+      }
+    ]
+  }
+]

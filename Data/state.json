@@ -1,0 +1,380 @@
+{
+  "DIVISION": {
+    "name": "Test Run",
+    "participants": [
+      {
+        "id": "p0",
+        "name": "Eagle",
+        "p1": "",
+        "p2": ""
+      },
+      {
+        "id": "p1",
+        "name": "Dragon",
+        "p1": "",
+        "p2": ""
+      },
+      {
+        "id": "p2",
+        "name": "Dosah",
+        "p1": "",
+        "p2": ""
+      }
+    ],
+    "eventName1": "KTA 2026",
+    "eventName2": "Highline",
+    "eventDate": "June 6 2026",
+    "poomsaeRounds": 2,
+    "poomsaeMode": "free"
+  },
+  "LINEUP": [
+    {
+      "id": "p0",
+      "name": "Eagle",
+      "order": 1,
+      "done": true,
+      "poomsae": [],
+      "eliminated": false
+    },
+    {
+      "id": "p1",
+      "name": "Dragon",
+      "order": 2,
+      "done": true,
+      "poomsae": [],
+      "eliminated": false
+    },
+    {
+      "id": "p2",
+      "name": "Dosah",
+      "order": 3,
+      "done": true,
+      "poomsae": [],
+      "eliminated": false
+    }
+  ],
+  "RESULTS": [
+    {
+      "average": 26.6,
+      "breakdown": {
+        "acc": 3.5,
+        "pwr": 1.7,
+        "rhy": 1.8,
+        "exp": 1.9
+      },
+      "judges": 1,
+      "prs_total": 5.3,
+      "ded_count": 2,
+      "scores": [
+        {
+          "name": "Master Shin",
+          "judgeId": "j-mq2kvu77-f5qo9",
+          "score": 8.7,
+          "breakdown": {
+            "acc": 3.6,
+            "pwr": 1.6,
+            "rhy": 1.7,
+            "exp": 1.8
+          },
+          "is_instructor": false
+        }
+      ],
+      "performer": "Dosah",
+      "partial": false,
+      "poomsae_idx": 2,
+      "poomsaePerRound": 2,
+      "poomsae_results": {
+        "1": {
+          "average": 9.0,
+          "breakdown": {
+            "acc": 3.5,
+            "pwr": 1.8,
+            "rhy": 1.8,
+            "exp": 1.9
+          },
+          "judges": 1,
+          "prs_total": 5.5,
+          "ded_count": 1,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 9.0,
+              "breakdown": {
+                "acc": 3.5,
+                "pwr": 1.8,
+                "rhy": 1.8,
+                "exp": 1.9
+              },
+              "is_instructor": false
+            }
+          ]
+        },
+        "2": {
+          "average": 8.7,
+          "breakdown": {
+            "acc": 3.6,
+            "pwr": 1.6,
+            "rhy": 1.7,
+            "exp": 1.8
+          },
+          "judges": 1,
+          "prs_total": 5.1,
+          "ded_count": 1,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 8.7,
+              "breakdown": {
+                "acc": 3.6,
+                "pwr": 1.6,
+                "rhy": 1.7,
+                "exp": 1.8
+              },
+              "is_instructor": false
+            }
+          ]
+        }
+      },
+      "forfeit": false,
+      "divisionName": "Test Run",
+      "eventName": "KTA 2026 Highline",
+      "eventDate": "June 6 2026",
+      "mode": "training",
+      "round_average": 8.8,
+      "round_num": 3,
+      "rounds_scored": 3,
+      "rematch": false,
+      "rank": 1
+    },
+    {
+      "average": 26.2,
+      "breakdown": {
+        "acc": 3.4,
+        "pwr": 1.8,
+        "rhy": 1.8,
+        "exp": 1.9
+      },
+      "judges": 1,
+      "prs_total": 5.5,
+      "ded_count": 3,
+      "scores": [
+        {
+          "name": "Master Shin",
+          "judgeId": "j-mq2kvu77-f5qo9",
+          "score": 9.0,
+          "breakdown": {
+            "acc": 3.5,
+            "pwr": 1.8,
+            "rhy": 1.8,
+            "exp": 1.9
+          },
+          "is_instructor": false
+        }
+      ],
+      "performer": "Dragon",
+      "partial": false,
+      "poomsae_idx": 2,
+      "poomsaePerRound": 2,
+      "poomsae_results": {
+        "1": {
+          "average": 8.7,
+          "breakdown": {
+            "acc": 3.2,
+            "pwr": 1.8,
+            "rhy": 1.8,
+            "exp": 1.9
+          },
+          "judges": 1,
+          "prs_total": 5.5,
+          "ded_count": 2,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 8.7,
+              "breakdown": {
+                "acc": 3.2,
+                "pwr": 1.8,
+                "rhy": 1.8,
+                "exp": 1.9
+              },
+              "is_instructor": false
+            }
+          ]
+        },
+        "2": {
+          "average": 9.0,
+          "breakdown": {
+            "acc": 3.5,
+            "pwr": 1.8,
+            "rhy": 1.8,
+            "exp": 1.9
+          },
+          "judges": 1,
+          "prs_total": 5.5,
+          "ded_count": 1,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 9.0,
+              "breakdown": {
+                "acc": 3.5,
+                "pwr": 1.8,
+                "rhy": 1.8,
+                "exp": 1.9
+              },
+              "is_instructor": false
+            }
+          ]
+        }
+      },
+      "forfeit": false,
+      "divisionName": "Test Run",
+      "eventName": "KTA 2026 Highline",
+      "eventDate": "June 6 2026",
+      "mode": "training",
+      "round_average": 8.8,
+      "round_num": 3,
+      "rounds_scored": 3,
+      "rematch": false,
+      "rank": 2
+    },
+    {
+      "average": 22.6,
+      "breakdown": {
+        "acc": 3.4,
+        "pwr": 1.8,
+        "rhy": 1.8,
+        "exp": 1.9
+      },
+      "judges": 1,
+      "prs_total": 5.4,
+      "ded_count": 3,
+      "scores": [
+        {
+          "name": "Master Shin",
+          "judgeId": "j-mq2kvu77-f5qo9",
+          "score": 8.9,
+          "breakdown": {
+            "acc": 3.6,
+            "pwr": 1.8,
+            "rhy": 1.7,
+            "exp": 1.8
+          },
+          "is_instructor": false
+        }
+      ],
+      "performer": "Eagle",
+      "partial": false,
+      "poomsae_idx": 2,
+      "poomsaePerRound": 2,
+      "poomsae_results": {
+        "1": {
+          "average": 8.7,
+          "breakdown": {
+            "acc": 3.2,
+            "pwr": 1.8,
+            "rhy": 1.8,
+            "exp": 1.9
+          },
+          "judges": 1,
+          "prs_total": 5.5,
+          "ded_count": 2,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 8.7,
+              "breakdown": {
+                "acc": 3.2,
+                "pwr": 1.8,
+                "rhy": 1.8,
+                "exp": 1.9
+              },
+              "is_instructor": false
+            }
+          ]
+        },
+        "2": {
+          "average": 8.9,
+          "breakdown": {
+            "acc": 3.6,
+            "pwr": 1.8,
+            "rhy": 1.7,
+            "exp": 1.8
+          },
+          "judges": 1,
+          "prs_total": 5.3,
+          "ded_count": 1,
+          "scores": [
+            {
+              "name": "Master Shin",
+              "judgeId": "j-mq2kvu77-f5qo9",
+              "score": 8.9,
+              "breakdown": {
+                "acc": 3.6,
+                "pwr": 1.8,
+                "rhy": 1.7,
+                "exp": 1.8
+              },
+              "is_instructor": false
+            }
+          ]
+        }
+      },
+      "forfeit": false,
+      "divisionName": "Test Run",
+      "eventName": "KTA 2026 Highline",
+      "eventDate": "June 6 2026",
+      "mode": "training",
+      "round_average": 8.8,
+      "round_num": 3,
+      "rounds_scored": 3,
+      "rematch": false,
+      "rank": 3
+    }
+  ],
+  "SCORING": {
+    "open": false,
+    "performer": "",
+    "result": null,
+    "rounds": 1,
+    "round": 3,
+    "poomsaePerRound": 2
+  },
+  "CRITERIA": [
+    {
+      "id": "acc",
+      "name": "Accuracy",
+      "max": 4.0,
+      "min": 0.0
+    },
+    {
+      "id": "pwr",
+      "name": "Speed & Power",
+      "max": 2.0,
+      "min": 0.0
+    },
+    {
+      "id": "rhy",
+      "name": "Rhythm & Balance",
+      "max": 2.0,
+      "min": 0.0
+    },
+    {
+      "id": "exp",
+      "name": "Expression of Energy",
+      "max": 2.0,
+      "min": 0.0
+    }
+  ],
+  "MODE": "training",
+  "INSTRUCTOR_MODE": true,
+  "INSTRUCTOR_ID": "",
+  "INSTRUCTOR_NAME": "Master Shin",
+  "INSTRUCTOR_TOKEN": "9287f77c366a4b0b",
+  "ts": 1781204197.712857
+}

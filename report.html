@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HANARO POOMSAE SEMINAR · Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+/* ── Theme: Light theme (print-friendly report)
+     Light files : operator_scoring, setup, report
+     Dark  files : display_scoring, judge, mobile_input  ── */
+:root{
+  --gold:#c87d00;--gold-lt:#fdf5e0;--gold-bdr:rgba(200,125,0,.3);
+  --red:#c41a0e;--red-lt:#fce8e6;--red-bdr:rgba(196,26,14,.2);
+  --green:#146b30;--green-lt:#e2f4e9;--green-bdr:rgba(20,107,48,.15);
+  --blue:#1560c8;--blue-lt:#ddeafc;--blue-bdr:rgba(21,96,200,.2);
+  --bg:#f5f4f1;--surf:#fff;--bdr:#dbd9d4;--bdr2:#cccac5;
+  --t:#1a1916;--t2:#6b6a66;--t3:#a8a7a3;
+  --mono:'Courier New',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--t);min-height:100vh}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .section{break-inside:avoid}
+  .ph{background:#111318!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rank-table th,.bracket-table th{background:#f0f0ee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .podium-item.p1{background:#fdf5e0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rank-table tbody tr:hover td{background:transparent}
+}
+
+/* ── Header ── */
+.ph{background:#111318;color:#fff;padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ph-left{}
+.ph-title{font-size:17px;font-weight:700;font-family:var(--mono);letter-spacing:.05em}
+.ph-title em{color:#c87d00;font-style:normal}
+.ph-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;font-family:var(--mono)}
+.ph-btns{display:flex;gap:8px;flex-shrink:0}
+.btn{padding:7px 14px;border-radius:5px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#fff;font-size:12px;cursor:pointer;
+  font-family:var(--sans)}
+.btn:hover{background:rgba(255,255,255,.18)}
+
+/* ── Content ── */
+.content{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+
+.no-data{padding:48px;text-align:center;color:var(--t3)}
+.no-data h3{font-size:16px;font-weight:600;color:var(--t2);margin-bottom:6px}
+
+/* Live banner */
+.live-banner{display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:var(--green-lt);border:1px solid var(--green-bdr);
+  border-radius:8px;margin-bottom:20px;font-size:12px;color:var(--green)}
+.live-banner.bracket{background:var(--blue-lt);border-color:var(--blue-bdr);color:var(--blue)}
+.dot-live{width:7px;height:7px;border-radius:50%;
+  background:currentColor;flex-shrink:0}
+
+/* ── Section ── */
+.section{background:var(--surf);border:1px solid var(--bdr);
+  border-radius:10px;overflow:hidden;margin-bottom:20px}
+.section-hdr{padding:11px 18px;background:var(--bg);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between}
+.section-title{font-size:13px;font-weight:700}
+.section-meta{font-size:11px;color:var(--t2);font-family:var(--mono)}
+
+/* ── Rankings table ── */
+.rank-table{width:100%;border-collapse:collapse;font-size:13px}
+.rank-table th{background:var(--bg);padding:9px 16px;text-align:left;
+  font-size:11px;font-weight:600;font-family:var(--mono);
+  letter-spacing:.07em;text-transform:uppercase;
+  color:var(--t3);border-bottom:2px solid var(--bdr)}
+.rank-table td{padding:11px 16px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+.rank-table tr:last-child td{border-bottom:none}
+.rank-table tbody tr:hover td{background:var(--bg)}
+.rank-num{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--t2)}
+.rank-num.r1{color:#c87d00}.rank-num.r2{color:#707070}.rank-num.r3{color:#8b5300}
+.medal{font-size:16px;margin-left:4px}
+.avg-score{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--t)}
+.bd-cell{font-size:11px;font-family:var(--mono);color:var(--t2)}
+.judge-chip{display:inline-block;padding:2px 7px;border-radius:4px;
+  background:var(--bg);border:1px solid var(--bdr);
+  font-family:var(--mono);font-size:11px;margin:1px}
+.rematch-tag{font-size:10px;font-weight:700;font-family:var(--mono);
+  color:var(--red);margin-left:6px;vertical-align:middle}
+
+/* ── Bracket result table ── */
+.bracket-table{width:100%;border-collapse:collapse;font-size:13px}
+.bracket-table th{background:var(--bg);padding:9px 16px;text-align:left;
+  font-size:11px;font-weight:600;font-family:var(--mono);
+  letter-spacing:.07em;text-transform:uppercase;
+  color:var(--t3);border-bottom:2px solid var(--bdr)}
+.bracket-table td{padding:11px 16px;border-bottom:1px solid var(--bdr);
+  vertical-align:middle}
+.bracket-table tr:last-child td{border-bottom:none}
+.bracket-table tbody tr:hover td{background:var(--bg)}
+
+/* Bracket match card */
+.match-card{background:var(--bg);border:1px solid var(--bdr);
+  border-radius:7px;padding:10px 14px;margin:3px 0}
+.match-round-tag{font-size:10px;font-family:var(--mono);font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.match-vs{display:flex;align-items:center;gap:10px;font-size:13px}
+.match-player{flex:1;font-weight:600}
+.match-player.winner{color:var(--green)}
+.match-player.loser{color:var(--t3);text-decoration:line-through}
+.match-score{font-family:var(--mono);font-size:13px;font-weight:700}
+.match-score.winner{color:var(--green)}
+.match-score.loser{color:var(--t3)}
+.match-vs-label{font-size:11px;font-family:var(--mono);color:var(--t3)}
+.bye-tag{font-size:10px;font-family:var(--mono);
+  color:var(--t3);background:var(--bg);
+  border:1px solid var(--bdr);padding:1px 6px;border-radius:4px}
+
+/* Standings podium */
+.podium{display:flex;gap:12px;padding:20px;flex-wrap:wrap}
+.podium-item{flex:1;min-width:160px;background:var(--bg);
+  border:1px solid var(--bdr);border-radius:8px;
+  padding:16px;text-align:center}
+.podium-item.p1{border-color:var(--gold-bdr);background:var(--gold-lt)}
+.podium-item.p2{border-color:var(--bdr2)}
+.podium-item.p3{border-color:rgba(139,83,0,.2);background:#fdf8f0}
+.podium-medal{font-size:28px;margin-bottom:6px}
+.podium-rank{font-size:10px;font-family:var(--mono);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin-bottom:4px}
+.podium-name{font-size:15px;font-weight:700;color:var(--t)}
+
+/* Pending */
+.pending-item{display:flex;align-items:center;gap:10px;
+  padding:10px 16px;border-bottom:1px solid var(--bdr);font-size:13px}
+.pending-item:last-child{border-bottom:none}
+.pending-num{font-family:var(--mono);font-size:11px;color:var(--t3);min-width:24px}
+.pending-name{flex:1;font-weight:600}
+.pending-status{font-size:11px;color:var(--t3)}
+
+/* In-progress match */
+.inprog-item{display:flex;align-items:center;gap:10px;
+  padding:10px 16px;border-bottom:1px solid var(--bdr);font-size:13px}
+.inprog-item:last-child{border-bottom:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="/lang.js"></script>
+</head>
+<body>
+
+<div class="ph">
+  <div class="ph-left">
+    <div class="ph-title">HANARO <em>JUDGE</em> SEMINAR · Results</div>
+    <div class="ph-sub" id="ph-sub">HANARO POOMSAE SEMINAR</div>
+  </div>
+  <div class="ph-btns no-print">
+    <button class="btn" id="tab-live" onclick="switchTab('live')" style="border-bottom:2px solid #fff">Live</button>
+    <button class="btn" id="tab-archive" onclick="switchTab('archive')">Archive</button>
+    <span style="width:1px;background:rgba(255,255,255,.15)"></span>
+    <button class="btn" onclick="window.print()">🖨 Print</button>
+    <button class="btn" onclick="exportCSV()">⬇ CSV</button>
+    <button class="btn" onclick="exportExcel()" style="background:var(--green);color:#fff;border-color:var(--green)">⬇ Excel (.xlsx)</button>
+  </div>
+</div>
+
+<div class="content" id="content">
+  <div class="no-data"><h3>Loading…</h3></div>
+</div>
+
+<script>
+const serverIP = window.location.hostname || 'localhost';
+let evtSource  = null;
+let state      = {};
+
+// ── SSE ──
+function connect(){
+  if(evtSource) evtSource.close();
+  evtSource = new EventSource('/api/events');
+  evtSource.onmessage = (e)=>{
+    try{ handle(JSON.parse(e.data)); }catch(ex){}
+  };
+}
+function handle(msg){
+  if(msg.type === 'full_state'){ state = msg; if(currentTab==='live') render(); }
+}
+
+// ── Helpers ──
+function totalRounds(bracket){
+  if(!bracket||!bracket.length) return 0;
+  return Math.max(...bracket.map(m=>m.round));
+}
+function roundLabel(r, tr){
+  if(r===tr)   return 'Final';
+  if(r===tr-1) return 'Semi-Final';
+  if(r===tr-2) return 'Quarter-Final';
+  return 'Round ' + r;
+}
+const medals = {1:'🥇', 2:'🥈', 3:'🥉'};
+
+// ── Render dispatcher ──
+function render(){
+  const div      = state.division;
+  const mode     = state.mode || 'ranking';
+  const results  = state.results  || [];
+  const criteria = state.criteria || [];
+  const el       = document.getElementById('content');
+
+  if(!div){
+    el.innerHTML = `<div class="no-data">
+      <h3>No division loaded</h3>
+      <div>Run Setup first, then open this report.</div>
+    </div>`;
+    return;
+  }
+
+  document.title = 'HANARO POOMSAE SEMINAR — ' + div.name;
+  const evParts = [
+    div.eventName1, div.eventName2, div.eventDate, div.name
+  ].filter(Boolean);
+  document.getElementById('ph-sub').textContent =
+    evParts.join(' · ') + ' · HANARO POOMSAE SEMINAR';
+
+  if(mode === 'bracket'){
+    renderBracket(el, div, results);
+  } else {
+    renderRanking(el, div, results, criteria);
+  }
+}
+
+// ══════════════════════════════
+//  RANKING MODE
+// ══════════════════════════════
+function renderRanking(el, div, results, criteria){
+  const lineup  = state.lineup || [];
+  const pending = lineup.filter(p=>!p.done);
+
+  if(!results.length && !lineup.length){
+    el.innerHTML = `<div class="no-data">
+      <h3>No results yet</h3>
+      <div>Finalize performers in the Operator to see results here.</div>
+    </div>`;
+    return;
+  }
+
+  let html = `<div class="live-banner">
+    <div class="dot-live"></div>
+    Live · Ranking Mode · ${div.name}
+  </div>`;
+
+  if(results.length){
+    // Rankings table
+    html += `<div class="section">
+      <div class="section-hdr">
+        <span class="section-title">🏆 ${div.name} — Final Rankings</span>
+        <span class="section-meta">
+          ${results.length} finalized · ${lineup.length} total · ${div.poomsae||1} poomsae
+        </span>
+      </div>
+      <table class="rank-table">
+        <thead><tr>
+          <th>Rank</th>
+          <th>Performer</th>
+          <th>Average</th>`;
+    criteria.forEach(c=>{ html += `<th>${c.name}</th>`; });
+    html += `<th title="WT Tiebreak 1: Presentation total">Presentation</th>
+             <th title="WT Tiebreak 2: Deductions 0.3pt">Ded. (0.3)</th>
+             <th>Judge Scores</th>
+        </tr></thead><tbody>`;
+
+    results.forEach(r=>{
+      const rematch = r.rematch
+        ? `<span class="rematch-tag">⚡ REMATCH</span>` : '';
+      html += `<tr${r.rematch?' style="background:#fff5f5"':''}>
+        <td>
+          <span class="rank-num ${r.rank<=3?'r'+r.rank:''}">#${r.rank}</span>
+          ${r.rank<=3 ? `<span class="medal">${medals[r.rank]||''}</span>` : ''}
+          ${rematch}
+        </td>
+        <td style="font-weight:600;font-size:14px">${r.performer}${r.forfeit?'<span style="font-size:10px;background:#fce8e6;color:#a32d2d;padding:1px 6px;border-radius:3px;margin-left:6px;font-family:var(--mono)">기권</span>':''}</td>
+        <td><span class="avg-score">${r.forfeit?'—':r.average.toFixed(1)}</span></td>`;
+      criteria.forEach(c=>{
+        const v = r.breakdown && r.breakdown[c.id] != null
+          ? r.breakdown[c.id].toFixed(1) : '—';
+        html += `<td class="bd-cell">${v}</td>`;
+      });
+      const prs = r.prs_total != null ? r.prs_total.toFixed(1) : '—';
+      const ded = r.ded03     != null ? r.ded03              : '—';
+      html += `<td class="bd-cell">${prs}</td>`;
+      html += `<td class="bd-cell">${ded}</td>`;
+      html += `<td>`;
+      (r.scores||[]).forEach(s=>{
+        html += `<span class="judge-chip">${s.name}: ${s.score.toFixed(1)}</span>`;
+      });
+      html += `</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+  }
+
+  // Pending
+  if(pending.length){
+    html += `<div class="section">
+      <div class="section-hdr">
+        <span class="section-title">⏳ Pending — Not Yet Scored</span>
+        <span class="section-meta">${pending.length} remaining</span>
+      </div>`;
+    pending.forEach(p=>{
+      html += `<div class="pending-item">
+        <span class="pending-num">${p.order}</span>
+        <span class="pending-name">${p.name}</span>
+        <span class="pending-status">Waiting</span>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  el.innerHTML = html;
+}
+
+// ══════════════════════════════
+//  BRACKET MODE
+// ══════════════════════════════
+function renderBracket(el, div, results){
+  const bracket = state.bracket || [];
+  const tr      = totalRounds(bracket);
+
+  let html = `<div class="live-banner bracket">
+    <div class="dot-live"></div>
+    Live · Bracket Tournament · ${div.name}
+  </div>`;
+
+  // ── Final Standings (if complete) ──
+  if(results.length){
+    html += `<div class="section">
+      <div class="section-hdr">
+        <span class="section-title">🏆 Final Standings</span>
+        <span class="section-meta">${div.name}</span>
+      </div>
+      <div class="podium">`;
+
+    // 1st, 2nd
+    [1, 2].forEach(rank=>{
+      const r = results.find(x=>x.rank===rank);
+      if(!r) return;
+      html += `<div class="podium-item p${rank}">
+        <div class="podium-medal">${medals[rank]}</div>
+        <div class="podium-rank">${rank===1?'1st Place':'2nd Place'}</div>
+        <div class="podium-name">${r.performer}</div>
+      </div>`;
+    });
+
+    // 3rd (tied — two athletes)
+    const thirds = results.filter(x=>x.rank===3);
+    if(thirds.length){
+      thirds.forEach(r=>{
+        html += `<div class="podium-item p3">
+          <div class="podium-medal">🥉</div>
+          <div class="podium-rank">3rd Place (tied)</div>
+          <div class="podium-name">${r.performer}</div>
+        </div>`;
+      });
+    }
+
+    html += `</div></div>`;
+  }
+
+  // ── Match Results by round ──
+  if(bracket.length){
+    for(let r=tr; r>=1; r--){
+      const matches = bracket
+        .filter(m=>m.round===r)
+        .sort((a,b)=>a.position-b.position);
+      const doneMatches = matches.filter(m=>m.done && !m.bye);
+      if(!doneMatches.length) continue;
+
+      const lbl = roundLabel(r, tr);
+      html += `<div class="section">
+        <div class="section-hdr">
+          <span class="section-title">${lbl}</span>
+          <span class="section-meta">
+            ${doneMatches.length} decided · ${matches.length} matches
+          </span>
+        </div>
+        <table class="bracket-table">
+          <thead><tr>
+            <th>Match</th>
+            <th>Athlete A</th>
+            <th>Score A</th>
+            <th></th>
+            <th>Athlete B</th>
+            <th>Score B</th>
+            <th>Winner</th>
+          </tr></thead>
+          <tbody>`;
+
+      matches.forEach((m, idx)=>{
+        if(m.bye){
+          html += `<tr>
+            <td class="bd-cell">#${idx+1}</td>
+            <td style="font-weight:600">${m.playerA||'—'}</td>
+            <td colspan="4"><span class="bye-tag">BYE — Auto advance</span></td>
+            <td style="color:var(--green);font-weight:600">${m.winner||'—'}</td>
+          </tr>`;
+          return;
+        }
+
+        const winA = m.winner === m.playerA;
+        const winB = m.winner === m.playerB;
+        const sA   = m.scoreA ? m.scoreA.average.toFixed(1) : '—';
+        const sB   = m.scoreB ? m.scoreB.average.toFixed(1) : '—';
+
+        html += `<tr>
+          <td class="bd-cell">#${idx+1}</td>
+          <td class="${m.done?(winA?'match-player winner':'match-player loser'):'match-player'}"
+              style="font-weight:600">
+            ${m.playerA||'TBD'}
+          </td>
+          <td class="bd-cell ${m.done?(winA?'match-score winner':'match-score loser'):'match-score'}">
+            ${sA}
+          </td>
+          <td class="match-vs-label" style="text-align:center">VS</td>
+          <td class="${m.done?(winB?'match-player winner':'match-player loser'):'match-player'}"
+              style="font-weight:600">
+            ${m.playerB||'TBD'}
+          </td>
+          <td class="bd-cell ${m.done?(winB?'match-score winner':'match-score loser'):'match-score'}">
+            ${sB}
+          </td>
+          <td style="font-weight:700;color:${m.done?'var(--green)':'var(--t3)'}">
+            ${m.winner||'Pending'}
+            ${m.rematch?'<span class="rematch-tag">⚡</span>':''}
+          </td>
+        </tr>`;
+
+        // Breakdown sub-row (if scores available)
+        if(m.done && (m.scoreA || m.scoreB)){
+          const criteria = state.criteria || [];
+          if(criteria.length && (m.scoreA?.breakdown || m.scoreB?.breakdown)){
+            html += `<tr style="background:var(--bg)">
+              <td></td>
+              <td colspan="2" class="bd-cell" style="padding-top:4px;padding-bottom:8px">`;
+            if(m.scoreA){
+              criteria.forEach(c=>{
+                const v = m.scoreA.breakdown?.[c.id];
+                if(v!=null) html += `${c.name}: ${v.toFixed(1)}<br>`;
+              });
+              html += `Ded: ${m.scoreA.ded03||0}× &nbsp; Exp: ${m.scoreA.exp_avg?.toFixed(1)||'—'}`;
+            }
+            html += `</td><td></td><td colspan="2" class="bd-cell" style="padding-top:4px;padding-bottom:8px">`;
+            if(m.scoreB){
+              criteria.forEach(c=>{
+                const v = m.scoreB.breakdown?.[c.id];
+                if(v!=null) html += `${c.name}: ${v.toFixed(1)}<br>`;
+              });
+              html += `Ded: ${m.scoreB.ded03||0}× &nbsp; Exp: ${m.scoreB.exp_avg?.toFixed(1)||'—'}`;
+            }
+            html += `</td><td></td></tr>`;
+          }
+        }
+      });
+
+      html += `</tbody></table></div>`;
+    }
+
+    // In-progress matches
+    const inProg = bracket.filter(m=>!m.done && !m.bye && m.playerA && m.playerB);
+    if(inProg.length){
+      html += `<div class="section">
+        <div class="section-hdr">
+          <span class="section-title">⏳ In Progress</span>
+          <span class="section-meta">${inProg.length} match${inProg.length>1?'es':''} pending</span>
+        </div>`;
+      inProg.forEach(m=>{
+        const rl = roundLabel(m.round, tr);
+        const sA = m.scoreA ? `${m.scoreA.average.toFixed(1)} scored` : 'Not scored';
+        const sB = m.scoreB ? `${m.scoreB.average.toFixed(1)} scored` : 'Not scored';
+        html += `<div class="inprog-item">
+          <span class="bd-cell" style="min-width:90px">${rl}</span>
+          <span style="flex:1;font-weight:600">${m.playerA}</span>
+          <span class="bd-cell">${sA}</span>
+          <span class="match-vs-label" style="margin:0 8px">vs</span>
+          <span style="flex:1;font-weight:600">${m.playerB}</span>
+          <span class="bd-cell">${sB}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+  }
+
+  if(!results.length && !bracket.length){
+    html += `<div class="no-data">
+      <h3>No results yet</h3>
+      <div>Complete matches in the Bracket Operator to see results here.</div>
+    </div>`;
+  }
+
+  el.innerHTML = html;
+}
+
+// ── Excel Export ──
+function exportExcel(){
+  const mode     = state.mode || 'ranking';
+  const results  = state.results  || [];
+  const criteria = state.criteria || [];
+  const div      = state.division;
+  if(!div){ alert('No division loaded'); return; }
+  if(!results.length){ alert('No results yet'); return; }
+
+  const wb   = XLSX.utils.book_new();
+  const fname = `HANARO_Judge_${(div.name||'results').replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.xlsx`;
+
+  // ── Sheet 1: Rankings ──
+  const rankHeader = ['Rank','Performer','Average (/ 10.0)',
+    ...criteria.map(c=>c.name),
+    'Presentation Total (TB1)','Ded. 0.3pt (TB2)','Judges','Judge Scores','Forfeit'];
+  const rankRows = results.map(r=>[
+    r.rank,
+    r.performer,
+    r.forfeit ? 'FORFEIT' : r.average,
+    ...criteria.map(c=>r.breakdown?.[c.id] ?? ''),
+    r.prs_total ?? '',
+    r.ded03     ?? '',
+    r.judges    ?? 0,
+    (r.scores||[]).map(s=>`${s.name}: ${s.score.toFixed(1)}`).join(' | '),
+    r.forfeit ? '기권' : ''
+  ]);
+  const rankWS = XLSX.utils.aoa_to_sheet([rankHeader, ...rankRows]);
+
+  // Column widths
+  rankWS['!cols'] = [
+    {wch:6},{wch:20},{wch:14},
+    ...criteria.map(()=>({wch:14})),
+    {wch:22},{wch:16},{wch:8},{wch:40},{wch:8}
+  ];
+
+  // Header row style (bold background) — basic styling
+  const headerRange = XLSX.utils.decode_range(rankWS['!ref']);
+  for(let C = headerRange.s.c; C <= headerRange.e.c; C++){
+    const addr = XLSX.utils.encode_cell({r:0, c:C});
+    if(!rankWS[addr]) continue;
+    rankWS[addr].s = {
+      font: {bold:true, color:{rgb:'FFFFFF'}},
+      fill: {fgColor:{rgb:'111318'}},
+      alignment: {horizontal:'center'}
+    };
+  }
+
+  XLSX.utils.book_append_sheet(wb, rankWS, 'Rankings');
+
+  // ── Sheet 2: Judge Scores Detail ──
+  const detailHeader = ['Performer','Judge','Score',
+    ...criteria.map(c=>c.name),'Round'];
+  const detailRows = [];
+  results.forEach(r=>{
+    if(r.forfeit){ detailRows.push([r.performer,'—','FORFEIT']); return; }
+    (r.scores||[]).forEach(s=>{
+      detailRows.push([
+        r.performer, s.name, s.score,
+        ...criteria.map(c=>s.breakdown?.[c.id] ?? ''),
+        s.round || 1
+      ]);
+    });
+  });
+  const detailWS = XLSX.utils.aoa_to_sheet([detailHeader, ...detailRows]);
+  detailWS['!cols'] = [
+    {wch:20},{wch:16},{wch:8},
+    ...criteria.map(()=>({wch:14})),{wch:8}
+  ];
+  XLSX.utils.book_append_sheet(wb, detailWS, 'Judge Scores');
+
+  // ── Sheet 3: Event Info ──
+  const infoRows = [
+    ['HANARO POOMSAE SEMINAR — Score Report'],
+    [],
+    ['Event',   div.eventName1 || ''],
+    ['Sub',     div.eventName2 || ''],
+    ['Date',    div.eventDate  || ''],
+    ['Division',div.name       || ''],
+    ['Criteria',...criteria.map(c=>c.name)],
+    ['Max Score',...criteria.map(c=>c.max)],
+    [],
+    ['Generated', new Date().toLocaleString()],
+  ];
+  const infoWS = XLSX.utils.aoa_to_sheet(infoRows);
+  infoWS['!cols'] = [{wch:14},{wch:30}];
+  XLSX.utils.book_append_sheet(wb, infoWS, 'Event Info');
+
+  XLSX.writeFile(wb, fname);
+}
+
+// ── CSV Export ──
+function exportCSV(){
+  const mode     = state.mode || 'ranking';
+  const results  = state.results  || [];
+  const criteria = state.criteria || [];
+  const div      = state.division;
+  if(!div){ alert('No division loaded'); return; }
+
+  let csv = '';
+  const fname = `HANARO_judge_${(div.name||'results').replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.csv`;
+
+  if(mode === 'ranking'){
+    if(!results.length){ alert('No results yet'); return; }
+    const header = ['Rank','Performer','Average',
+      ...criteria.map(c=>c.name),
+      'Presentation Total (TB1)','Deductions 0.3pt (TB2)','Judges','Judge Scores'];
+    const rows = results.map(r=>[
+      r.rank, r.performer, r.average.toFixed(1),
+      ...criteria.map(c=>r.breakdown?.[c.id]?.toFixed(1)??''),
+      r.prs_total != null ? r.prs_total.toFixed(1) : '',
+      r.ded03     ?? '',
+      r.judges,
+      (r.scores||[]).map(s=>`${s.name}:${s.score.toFixed(1)}`).join(';')
+    ]);
+    csv = [header,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+
+  } else {
+    // Bracket CSV
+    const bracket = state.bracket || [];
+    const tr      = totalRounds(bracket);
+    const header  = ['Round','Match','Athlete A','Score A',
+                     'Athlete B','Score B','Winner','Bye'];
+    const rows = bracket
+      .filter(m=>m.done || m.bye)
+      .sort((a,b)=>a.round-b.round||a.position-b.position)
+      .map(m=>([
+        roundLabel(m.round, tr),
+        m.position+1,
+        m.playerA||'',
+        m.scoreA ? m.scoreA.average.toFixed(1) : (m.bye?'BYE':''),
+        m.playerB||'',
+        m.scoreB ? m.scoreB.average.toFixed(1) : (m.bye?'BYE':''),
+        m.winner||'',
+        m.bye ? 'Yes' : 'No'
+      ]));
+    // Append standings
+    if(results.length){
+      rows.push([]);
+      rows.push(['','','FINAL STANDINGS','','','','','']);
+      rows.push(['Rank','Performer','','','','','','']);
+      results.forEach(r=>rows.push([r.rank, r.performer,'','','','','','']));
+    }
+    csv = [header,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  }
+
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = fname;
+  a.click();
+}
+
+// ══════════════════════════════
+//  TAB: Live / Archive
+// ══════════════════════════════
+let currentTab = 'live';
+let archiveData = null;
+
+function switchTab(tab){
+  currentTab = tab;
+  document.getElementById('tab-live').style.borderBottom = tab==='live'?'2px solid #fff':'none';
+  document.getElementById('tab-archive').style.borderBottom = tab==='archive'?'2px solid #fff':'none';
+  if(tab === 'live'){
+    render();
+  } else {
+    loadArchiveList();
+  }
+}
+
+async function loadArchiveList(){
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="no-data"><h3>Loading archive…</h3></div>';
+  try{
+    const res = await fetch('/api/archive');
+    const list = await res.json();
+    if(!list.length){
+      el.innerHTML = '<div class="no-data"><h3>No saved results</h3><div>End a division to save results.</div></div>';
+      return;
+    }
+    let html = `<div class="section">
+      <div class="section-hdr">
+        <span class="section-title">Past Results</span>
+        <span class="section-meta">${list.length} file${list.length>1?'s':''}</span>
+      </div>
+      <table class="rank-table">
+        <thead><tr>
+          <th style="width:40px">#</th>
+          <th>Division</th>
+          <th>Date</th>
+          <th>Performers</th>
+          <th></th>
+        </tr></thead><tbody>`;
+    list.forEach((item, i) => {
+      const dt = item.saved_at || item.file.replace('results_','').replace('.json','');
+      html += `<tr style="cursor:pointer" onclick="loadArchiveFile('${item.file}')">
+        <td style="font-family:var(--mono);color:var(--t3)">${i+1}</td>
+        <td style="font-weight:600">${item.division || '—'}</td>
+        <td style="font-family:var(--mono);font-size:12px;color:var(--t2)">${dt}</td>
+        <td style="font-family:var(--mono)">${item.count}</td>
+        <td style="text-align:right"><span style="color:var(--blue);font-size:12px">View →</span></td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+  }catch(e){
+    el.innerHTML = '<div class="no-data"><h3>Error loading archive</h3><div>'+e.message+'</div></div>';
+  }
+}
+
+async function loadArchiveFile(fn){
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="no-data"><h3>Loading…</h3></div>';
+  try{
+    const res = await fetch('/api/archive/' + fn);
+    const data = await res.json();
+    archiveData = data;
+    const div = data.division || {};
+    const results = (data.results || []).sort((a,b)=>(a.rank||99)-(b.rank||99));
+    const criteria = data.criteria || [];
+
+    document.getElementById('ph-sub').textContent =
+      [div.eventName1, div.eventName2, div.eventDate, div.name].filter(Boolean).join(' · ');
+
+    let html = `<div style="margin-bottom:16px">
+      <button class="btn no-print" onclick="loadArchiveList()"
+        style="background:var(--surf);color:var(--t);border-color:var(--bdr);margin-bottom:12px">← Back to list</button>
+    </div>`;
+
+    html += `<div class="section">
+      <div class="section-hdr">
+        <span class="section-title">${div.name || fn}</span>
+        <span class="section-meta">${data.saved_at || ''} · ${results.length} performers</span>
+      </div>
+      <table class="rank-table">
+        <thead><tr>
+          <th style="width:50px">Rank</th>
+          <th>Performer</th>`;
+    criteria.forEach(c => {
+      html += `<th style="text-align:center">${(c.name||c.id).split(' ')[0]}</th>`;
+    });
+    html += `<th style="text-align:center">Ded</th>
+          <th style="text-align:center">Score</th>
+        </tr></thead><tbody>`;
+    results.forEach(r => {
+      const m = r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'';
+      html += `<tr>
+        <td><span class="rank-num r${r.rank<=3?r.rank:''}">${m||'#'+r.rank}</span></td>
+        <td style="font-weight:600">${r.performer}</td>`;
+      criteria.forEach(c => {
+        const v = r.breakdown && r.breakdown[c.id] != null ? r.breakdown[c.id].toFixed(1) : '—';
+        html += `<td style="text-align:center;font-family:var(--mono)">${v}</td>`;
+      });
+      html += `<td style="text-align:center;font-family:var(--mono);color:var(--t2)">${r.ded_count!=null?r.ded_count+'x':'—'}</td>
+        <td style="text-align:center;font-family:var(--mono);font-weight:700;color:var(--blue);font-size:15px">${r.average.toFixed(1)}</td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+
+    // Judge scores detail per performer
+    results.forEach(r => {
+      if(!r.scores || !r.scores.length) return;
+      html += `<div class="section">
+        <div class="section-hdr">
+          <span class="section-title">#${r.rank} ${r.performer}</span>
+          <span class="section-meta">${r.average.toFixed(1)} avg · ${r.scores.length} judge${r.scores.length>1?'s':''}</span>
+        </div>
+        <table class="rank-table"><thead><tr>
+          <th>Judge</th>`;
+      criteria.forEach(c => { html += `<th style="text-align:center">${(c.name||c.id).split(' ')[0]}</th>`; });
+      html += `<th style="text-align:center">Total</th></tr></thead><tbody>`;
+      r.scores.forEach(s => {
+        const instr = s.is_instructor ? ' style="background:var(--gold-lt);font-weight:700"' : '';
+        html += `<tr${instr}>
+          <td>${s.is_instructor?'⭐ ':''}${s.name||'?'}</td>`;
+        criteria.forEach(c => {
+          const v = s.breakdown && s.breakdown[c.id] != null ? s.breakdown[c.id].toFixed(1) : '—';
+          html += `<td style="text-align:center;font-family:var(--mono)">${v}</td>`;
+        });
+        html += `<td style="text-align:center;font-family:var(--mono);font-weight:700;color:var(--blue)">${s.score.toFixed(1)}</td></tr>`;
+      });
+      html += '</tbody></table></div>';
+    });
+
+    el.innerHTML = html;
+  }catch(e){
+    el.innerHTML = '<div class="no-data"><h3>Error</h3><div>'+e.message+'</div></div>';
+  }
+}
+
+connect();
+</script>
+</body>
+</html>

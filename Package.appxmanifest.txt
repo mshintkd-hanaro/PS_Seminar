@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap3 rescap">
+  <Identity Name="HANARO.HANAROJUDGEDOJANG" Publisher="CN=D9A7BF6F-0A61-4878-AACD-9EB674332A0A" Version="1.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>HANARO JUDGE DOJANG</DisplayName>
+    <PublisherDisplayName>HANARO</PublisherDisplayName>
+    <Logo>assets\icon_StoreLogo.png</Logo>
+    <Description>Professional Taekwondo Poomsae judge scoring system. Runs a local Wi-Fi server. Judges score from any device on the same network. No internet required. Free 2 judges. Professional 15 judges. Premium 100 judges.</Description>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="ko-KR" />
+  </Resources>
+  <Applications>
+    <Application Id="HanaroJudgeDojang" Executable="HANARO_JUDGE_DOJANG\HANARO_JUDGE_DOJANG.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="HANARO JUDGE DOJANG" Description="Poomsae Judge Scoring System" BackgroundColor="#1a1916" Square150x150Logo="assets\icon_150.png" Square44x44Logo="assets\icon_44.png">
+        <uap:DefaultTile Wide310x150Logo="assets\icon_310x150.png" Square310x310Logo="assets\icon_310.png" Square71x71Logo="assets\icon_71.png" ShortName="Hanaro Judge">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="assets\splashscreen.png" BackgroundColor="#1a1916" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="privateNetworkClientServer" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
